@@ -1,30 +1,20 @@
 package org.example;
 
-import org.example.Strategy.Caisse.Promotion;
-import org.example.Strategy.Caisse.context.Caisse;
-import org.example.Strategy.Caisse.implementations.Pourcentage;
-import org.example.Strategy.Caisse.implementations.Solde;
-import org.example.Strategy.Exporter.Enums.OutputFormat;
-import org.example.Strategy.Exporter.FormatExport;
-import org.example.Strategy.Exporter.Registry.RegistreFormats;
-
-import java.util.ArrayList;
-import java.util.List;
+import org.example.FactoryMethod.Creator;
+import org.example.FactoryMethod.subcreators.ConcreteCreator1;
+import org.example.FactoryMethod.subcreators.ConcreteCreator2;
+import org.example.FactoryMethod.subcreators.ConcreteCreator3;
 
 public class Main {
     public static void main(String[] args) {
-        Promotion solde = new Solde();
-        Promotion pourcentage = new Pourcentage(20);
-        Caisse caisse = new Caisse(solde);
-
-        double prix_produit_initiale = 250;
-        double prix_produit_solde = caisse.calculerPrixReduit(prix_produit_initiale);
-
-        System.out.println("prix apres reduction : " + prix_produit_solde);
-
-        RegistreFormats registre = new RegistreFormats();
-        FormatExport format = registre.pour(OutputFormat.MD);
-        System.out.println(format.exporter(List.of()));
+        Creator c1 = new ConcreteCreator1();
+        Creator c2 = new ConcreteCreator2();
+        c1.operation();
+        c2.operation();
+        // ici j vais définir un nv cas pour bien toucher la souplesse
+        // du pattern.
+        Creator c3 = new ConcreteCreator3();
+        c3.operation();
     }
 
 }
