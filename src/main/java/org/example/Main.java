@@ -1,15 +1,17 @@
 package org.example;
 
-import org.example.AbstractFactory.AbstractFactory;
-import org.example.AbstractFactory.Client;
-import org.example.AbstractFactory.ConcreteFactories.ConcreteFactory1;
-import org.example.AbstractFactory.ConcreteFactories.ConcreteFactory2;
+import org.example.AbstractFactory.exercice.*;
 
 public class Main {
     public static void main(String[] args) {
-        AbstractFactory af = new ConcreteFactory1();
-        Client c = new Client(af);
-        c.run();
+        FabriqueAttestation ar_att = new FabriqueAttestationAR();
+        FabriqueAttestation fr_att = new FabriqueAttestationFR();
+        FabriqueAttestation ang_att = new FabriqueAttestationAng();
+        Attestation client = new Attestation(ar_att);
+        // client.run();
+        // ici je change la famille (flexibilité de abstact factoryy)
+        client = new Attestation(ang_att);
+        client.run();
     }
 
 }
