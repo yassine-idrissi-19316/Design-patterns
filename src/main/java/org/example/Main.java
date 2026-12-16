@@ -1,17 +1,16 @@
 package org.example;
 
-import org.example.AbstractFactory.exercice.*;
+import org.example.Builder.CVBuilder;
+import org.example.Builder.CvDirector;
+import org.example.Builder.CvHtmlBuilder;
+import org.example.Builder.CvTextBuilder;
 
 public class Main {
     public static void main(String[] args) {
-        FabriqueAttestation ar_att = new FabriqueAttestationAR();
-        FabriqueAttestation fr_att = new FabriqueAttestationFR();
-        FabriqueAttestation ang_att = new FabriqueAttestationAng();
-        Attestation client = new Attestation(ar_att);
-        // client.run();
-        // ici je change la famille (flexibilité de abstact factoryy)
-        client = new Attestation(ang_att);
-        client.run();
+        CvTextBuilder cvTextBuilder = new CvTextBuilder();
+        CvDirector director = new CvDirector(cvTextBuilder);
+        director.construct();
+        System.out.println(cvTextBuilder.getText());
     }
 
 }
